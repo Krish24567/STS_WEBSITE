@@ -452,7 +452,7 @@ src="https://www.facebook.com/tr?id=2003396326992424&ev=PageView&noscript=1"
 <body class="bg-gray-50 text-gray-900 font-sans transition-colors duration-300 dark:bg-[#121212] dark:text-[#E0E0E0]">
 
     <!-- ===== FIXED TOP WRAPPER: Banner + Header stacked ===== -->
-    <div id="fixed-top-wrapper" style="position: fixed; top: 0; left: 0; width: 100%; z-index: 50;">
+    <div id="fixed-top-wrapper" style="position: sticky; top: 0; width: 100%; z-index: 50;">
 
         <!-- ===== ANNOUNCEMENT BANNER: Billing Software Launch ===== -->
         <div id="announcement-banner"
@@ -493,7 +493,7 @@ src="https://www.facebook.com/tr?id=2003396326992424&ev=PageView&noscript=1"
                     white-space: nowrap;
                 }
             </style>
-            <div
+            <!--<div
                 style="max-width: 1350px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center;">
                 <span class="trial-badge">🚀 NOW LAUNCHING</span>
                 <p style="color: #fff; font-weight: 600; font-size: 0.95rem; margin: 0; line-height: 1.4;">
@@ -515,7 +515,7 @@ src="https://www.facebook.com/tr?id=2003396326992424&ev=PageView&noscript=1"
                 <button onclick="document.getElementById('announcement-banner').style.display='none'"
                     style="background:transparent; border:none; color:rgba(255,255,255,0.7); font-size:1.2rem; cursor:pointer; padding:0 4px; line-height:1;"
                     title="Close">&times;</button>
-            </div>
+            </div>-->
         </div>
         <!-- ===== END ANNOUNCEMENT BANNER ===== -->
 
@@ -683,7 +683,7 @@ src="https://www.facebook.com/tr?id=2003396326992424&ev=PageView&noscript=1"
 
     </div><!-- ===== END FIXED TOP WRAPPER ===== -->
 
-    <main class="pt-36">
+    <main>
 
         <!-- <section id="hero" class="hero-bg-custom text-white py-20 px-4 min-h-screen flex items-center justify-center">
         <video autoplay loop muted playsinline>
@@ -746,7 +746,7 @@ src="https://www.facebook.com/tr?id=2003396326992424&ev=PageView&noscript=1"
                 <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-12 dark:text-primary"
                     data-aos="fade-up">Customer's Satisfaction is Our Ultimate Goal.</h2>
                 <div class="flex flex-wrap md:flex-nowrap items-center justify-center gap-12">
-                    <div class="md:w-1/2" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="md:w-1/2" data-aos="fade-right" data-aos-duration="1000"  style = "text-align: justify">
                         <p class="mb-6 text-lg leading-relaxed text-gray-800 dark:text-[#E0E0E0]">
                             At <b>Samudhra Tech Solutions</b>, we believe technology should be a catalyst for growth—not
                             a barrier to success. As one of the <b>best IT companies in Thoothukudi,Tamil Nadu.</b>, we
@@ -906,9 +906,9 @@ src="https://www.facebook.com/tr?id=2003396326992424&ev=PageView&noscript=1"
             <div class="container mx-auto" style="position:relative; z-index:2;">
                 <!-- Launch Badge -->
                 <div style="text-align:center; margin-bottom:16px;" data-aos="fade-down">
-                    <span
+                    <!--<span
                         style="background:#FFD700; color:#1a1a1a; font-weight:800; font-size:0.8rem; padding:5px 18px; border-radius:20px; letter-spacing:1px; text-transform:uppercase;">🚀
-                        Now Launching</span>
+                        Now Launching</span>-->
                 </div>
 
                 <h2 style="color:#fff; text-align:center; font-size:clamp(1.8rem,4vw,3rem); font-weight:800; margin-bottom:12px; line-height:1.25;"
@@ -1642,7 +1642,7 @@ src="https://www.facebook.com/tr?id=2003396326992424&ev=PageView&noscript=1"
             </div>
         </div>
         <div class="container mx-auto px-4 text-center mt-4 text-gray-700 dark:text-text-dark">
-            <p>&copy; 2027 Samudhra Tech Solutions. All rights reserved. TamilNadu ,India</p>
+            <p>&copy; <span id="copyright-year"></span> Samudhra Tech Solutions. All rights reserved. TamilNadu ,India</p>
         </div>
     </footer>
 
@@ -2258,6 +2258,27 @@ src="https://www.facebook.com/tr?id=2003396326992424&ev=PageView&noscript=1"
 <script>
 
     document.addEventListener("DOMContentLoaded", () => {
+
+        fetch(window.location.href, { method: "HEAD", cache: "no-store" }) .then((response) => {
+        const serverDate = response.headers.get("Date");
+
+        let year = new Date().getFullYear();
+
+        if (serverDate) {
+            const serverYear = new Date(serverDate).getUTCFullYear();
+
+            if (Number.isFinite(serverYear)) {
+                year = serverYear;
+            }
+        }
+
+        document.getElementById("copyright-year").textContent = year;
+    })
+    .catch(() => {
+        // If server date is unavailable, use system year.
+        document.getElementById("copyright-year").textContent =
+            new Date().getFullYear();
+    });
 
         const popup = document.getElementById("chatbot-popup");
         const closeBtn = document.getElementById("popup-close");
